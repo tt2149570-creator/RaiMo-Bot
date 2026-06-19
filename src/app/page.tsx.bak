@@ -1,0 +1,117 @@
+import { auth } from "@/auth";
+import prisma from "@/lib/prisma";
+import {
+  TrendingUp,
+  Users,
+  ShoppingCart,
+  Coins,
+  Clock,
+  ArrowUpRight
+} from "lucide-react";
+import { formatPrice, cn } from "@/lib/utils";
+import Link from "next/link";
+
+export default async function DashboardPage() {
+  const session = await auth();
+  if (!session) return null;
+
+  const userId = (session.user as any).id;
+
+  const [wallet, miningStats, recentTransactions] = await Promise.all([
+    prisma.wallet.findUnique({ where: { userId } }),
+    prisma.miningHistory.aggregate({
+      where: { userId },
+      _count: { id: true },
+      _sum: { coinsMined: true, oresObtained: true }
+    }),
+    prisma.transaction.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      take: 5
+    })
+  ]);
+
+  const stats = [
+    { name: "Total Coins", value: formatPrice(wallet?.zemenitCoin || 0), icon: Coins, color: "text-yellow-500" },
+    { name: "Total Ores", value: wallet?.zemenitOre || 0, icon: TrendingUp, color: "text-blue-500" },
+    { name: "Mining Sessions", value: miningStats._count.id || 0, icon: Clock, color: "text-green-500" },
+    { name: "Total Referrals", value: 0, icon: Users, color: "text-purple-500" },
+  ];
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h2 className="text-3xl font-bold">Welcome back, {session.user?.name}!</h2>
+        <p className="text-zinc-500 mt-1">Here's what's happening with your account today.</p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {stats.map((stat) => (
+          <div key={stat.name} className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-zinc-500">{stat.name}</p>
+                <p className="text-2xl font-bold mt-1">{stat.value}</p>
+              </div>
+              <div className={`${stat.color} bg-zinc-100 dark:bg-zinc-800 p-3 rounded-xl`}>
+                <stat.icon size={24} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 space-y-6">
+          <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+            <div className="p-6 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+              <h3 className="font-bold text-lg">Recent Transactions</h3>
+              <Link href="/wallet" className="text-sm text-yellow-500 hover:underline">View all</Link>
+            </div>
+            <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+              {recentTransactions.length > 0 ? recentTransactions.map((tx: any) => (
+                <div key={tx.id} className="p-6 flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="bg-zinc-100 dark:bg-zinc-800 p-2.5 rounded-lg">
+                      <ArrowUpRight size={20} className={tx.amount > 0 ? "text-green-500" : "text-red-500"} />
+                    </div>
+                    <div>
+                      <p className="font-semibold">{tx.description}</p>
+                      <p className="text-xs text-zinc-500">{new Date(tx.createdAt).toLocaleString()}</p>
+                    </div>
+                  </div>
+                  <span className={cn("font-bold", tx.amount > 0 ? "text-green-500" : "text-red-500")}>
+                    {tx.amount > 0 ? "+" : ""}{tx.amount} ZC
+                  </span>
+                </div>
+              )) : (
+                <div className="p-12 text-center text-zinc-500">No transactions yet.</div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          <div className="bg-yellow-500 rounded-2xl p-6 text-zinc-950">
+            <h3 className="font-bold text-xl">Start Mining!</h3>
+            <p className="mt-2 text-yellow-950/80 font-medium">Earn Zemenit Coins every minute for free.</p>
+            <Link
+              href="/mining"
+              className="mt-6 block w-full bg-zinc-950 text-white text-center py-3 rounded-xl font-bold hover:bg-zinc-800 transition-colors"
+            >
+              Go to Mining
+            </Link>
+          </div>
+
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+            <h3 className="font-bold text-lg">Daily Reward</h3>
+            <p className="mt-1 text-zinc-500 text-sm">Don't forget to claim your daily reward!</p>
+            <button className="mt-6 w-full bg-zinc-800 text-white py-3 rounded-xl font-bold hover:bg-zinc-700 transition-colors">
+              Claim Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
