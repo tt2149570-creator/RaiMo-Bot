@@ -1,0 +1,133 @@
+
+> zemenit-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+- Environments: .env
+✓ Ready in 530ms
+
+ GET /login 200 in 1305ms (next.js: 641ms, application-code: 664ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/login" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+        <SegmentViewNode type="page" pagePath="src/login/...">
+          <SegmentTrieNode>
+          <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>
+            <LoginPage params={Promise} searchParams={Promise}>
+              <div className="min-h-scre...">
+                <div>
+                <div className="flex-1 fle...">
+                  <motion.div initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} className="max-w-md w...">
+                    <div className="max-w-md w..." style={{opacity:0, ...}} ref={function useMotionRef.useCallback}>
+                      <div>
+                      <form onSubmit={function handleSubmit} className="space-y-6">
+                        <div className="space-y-4">
+                          <div className="space-y-2">
+                            <label>
+                            <input
+                              type="text"
+                              required={true}
+                              value=""
+                              onChange={function onChange}
+                              className="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl px-6 py-4 focus:outl..."
+                              placeholder="Enter username"
+-                             style={{caret-color:"transparent"}}
+                            >
+                          <div className="space-y-2">
+                            <label>
+                            <input
+                              type="password"
+                              required={true}
+                              value=""
+                              onChange={function onChange}
+                              className="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl px-6 py-4 focus:outl..."
+                              placeholder="••••••••"
+-                             style={{caret-color:"transparent"}}
+                            >
+                        ...
+                      ...
+        ...
+      ...
+
+ GET /api/auth/session 200 in 643ms
+ GET /register 200 in 240ms (next.js: 68ms, application-code: 171ms)
+ GET /api/auth/session 200 in 987ms (next.js: 939ms, application-code: 47ms)
+ GET /api/auth/session 200 in 31ms (next.js: 22ms, application-code: 9ms)
+ GET /login 200 in 82ms (next.js: 5ms, application-code: 77ms)
+ GET /api/auth/session 200 in 66ms (next.js: 42ms, application-code: 24ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/login" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+        <SegmentViewNode type="page" pagePath="src/login/...">
+          <SegmentTrieNode>
+          <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>
+            <LoginPage params={Promise} searchParams={Promise}>
+              <div className="min-h-scre...">
+                <div>
+                <div className="flex-1 fle...">
+                  <motion.div initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} className="max-w-md w...">
+                    <div className="max-w-md w..." style={{opacity:0, ...}} ref={function useMotionRef.useCallback}>
+                      <div>
+                      <form onSubmit={function handleSubmit} className="space-y-6">
+                        <div className="space-y-4">
+                          <div className="space-y-2">
+                            <label>
+                            <input
+                              type="text"
+                              required={true}
+                              value=""
+                              onChange={function onChange}
+                              className="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl px-6 py-4 focus:outl..."
+                              placeholder="Enter username"
+-                             style={{caret-color:"transparent"}}
+                            >
+                          <div className="space-y-2">
+                            <label>
+                            <input
+                              type="password"
+                              required={true}
+                              value=""
+                              onChange={function onChange}
+                              className="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl px-6 py-4 focus:outl..."
+                              placeholder="••••••••"
+-                             style={{caret-color:"transparent"}}
+                            >
+                        ...
+                      ...
+        ...
+      ...
+
+ GET /api/auth/session 200 in 15ms (next.js: 5ms, application-code: 10ms)
+ GET /register 200 in 85ms (next.js: 6ms, application-code: 79ms)
+ GET /api/auth/session 200 in 13ms (next.js: 5ms, application-code: 8ms)
+ GET /api/auth/session 200 in 14ms (next.js: 4ms, application-code: 10ms)
+ GET / 200 in 1339ms (next.js: 1258ms, application-code: 81ms)
+ GET /api/auth/session 200 in 42ms (next.js: 29ms, application-code: 13ms)
+ GET /api/auth/session 200 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET /login 200 in 113ms (next.js: 4ms, application-code: 109ms)

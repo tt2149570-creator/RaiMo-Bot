@@ -1,5 +1,4 @@
 "use client";
-"use client";
 
 import { useEffect, useState } from "react";
 import { Bell, Check, Trash2, Clock } from "lucide-react";

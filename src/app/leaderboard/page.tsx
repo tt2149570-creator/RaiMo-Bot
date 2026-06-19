@@ -1,5 +1,4 @@
 "use client";
-"use client";
 
 import { useEffect, useState } from "react";
 import { Trophy, Medal, Star, TrendingUp, Coins } from "lucide-react";
@@ -7,31 +6,33 @@ import { cn, formatPrice } from "@/lib/utils";
 
 export default function LeaderboardPage() {
   const [activeTab, setActiveTab] = useState<"miners" | "sellers" | "rich">("miners");
+  const [data, setData] = useState<{ miners: any[], sellers: any[], rich: any[] }>({
+    miners: [],
+    sellers: [],
+    rich: []
+  });
+  const [loading, setLoading] = useState(true);
 
-  // Mock data for leaderboard
-  const miners = [
-    { name: "OwnerRaiMo", value: "4,520 Sessions", rank: 1, avatar: "OR" },
-    { name: "SkyTrader", value: "3,210 Sessions", rank: 2, avatar: "ST" },
-    { name: "CryptoKing", value: "2,840 Sessions", rank: 3, avatar: "CK" },
-    { name: "ZemenitPro", value: "1,950 Sessions", rank: 4, avatar: "ZP" },
-    { name: "GoldDigger", value: "1,520 Sessions", rank: 5, avatar: "GD" },
-  ];
+  useEffect(() => {
+    fetchLeaderboard();
+  }, []);
 
-  const sellers = [
-    { name: "OwnerRaiMo", value: "5.0 Rating", rank: 1, avatar: "OR" },
-    { name: "PremiumStore", value: "4.9 Rating", rank: 2, avatar: "PS" },
-    { name: "GameCenter", value: "4.8 Rating", rank: 3, avatar: "GC" },
-  ];
+  const fetchLeaderboard = async () => {
+    try {
+      const res = await fetch("/api/leaderboard");
+      const json = await res.json();
+      if (res.ok) {
+        setData(json);
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  const rich = [
-    { name: "OwnerRaiMo", value: "1,000,000 ZC", rank: 1, avatar: "OR" },
-    { name: "WhaleTrader", value: "450,000 ZC", rank: 2, avatar: "WT" },
-  ];
-
-  const getData = () => {
-    if (activeTab === "miners") return miners;
-    if (activeTab === "sellers") return sellers;
-    return rich;
+  const getActiveData = () => {
+    return data[activeTab] || [];
   };
 
   const getIcon = () => {
@@ -71,9 +72,11 @@ export default function LeaderboardPage() {
       </div>
 
       <div className="space-y-4">
-        {getData().map((user, i) => (
+        {loading ? (
+          <div className="py-20 text-center font-bold text-zinc-500 animate-pulse">LOADING LEGENDS...</div>
+        ) : getActiveData().length > 0 ? getActiveData().map((user: any, i: number) => (
           <div
-            key={user.name}
+            key={user.name + i}
             className={cn(
               "flex items-center justify-between p-6 rounded-3xl border transition-all",
               i === 0 ? "bg-yellow-500/10 border-yellow-500/30" : "bg-zinc-900 border-zinc-800"
@@ -99,7 +102,7 @@ export default function LeaderboardPage() {
               <div>
                 <h4 className="font-black text-lg">{user.name}</h4>
                 <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-500 uppercase tracking-widest mt-0.5">
-                   Rank #{user.rank}
+                   Rank #{i + 1}
                 </div>
               </div>
             </div>
@@ -111,7 +114,11 @@ export default function LeaderboardPage() {
               <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mt-1">Total Achievement</p>
             </div>
           </div>
-        ))}
+        )) : (
+          <div className="py-20 text-center text-zinc-500 border border-dashed border-zinc-800 rounded-3xl">
+            No data yet. Be the first to reach the top!
+          </div>
+        )}
       </div>
     </div>
   );
